@@ -1,0 +1,34 @@
+{
+  "Actions": [
+    {
+      "Icon": "images/icon",
+      "Name": "Date & Time",
+      "States": [
+        { "Image": "images/icon" }
+      ],
+      "Settings": {
+        "timeFormat": "24h"
+      },
+      "Controllers": ["Keypad", "Information"],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "Tooltip": "Shows the current time (big) with the date below, refreshed every minute. Press the key to refresh now.",
+      "UUID": "com.soomfondatetime.clock",
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "soomfon-datetime contributors",
+  "Name": "Date & Time",
+  "Icon": "images/icon",
+  "CategoryIcon": "images/icon",
+  "Category": "Date & Time",
+  "Description": "Shows the current time and date on a key, refreshed every minute.",
+  "CodePathWin": "plugin/index.js",
+  "Nodejs": { "Version": "20" },
+  "Version": "1.0.0",
+  "OS": [
+    { "Platform": "windows", "MinimumVersion": "7" }
+  ],
+  "Software": { "MinimumVersion": "2.9" }
+}
