@@ -11,14 +11,14 @@ const image = path.join(root, 'com.soomfondatetime.sdPlugin', 'images', 'icon.pn
 const powershell = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
 fs.mkdirSync(path.join(root, 'docs'), { recursive: true });
 
-for (const [file, time, ampm, date] of [
-  ['demo-24h.png', '18:13', '', 'Thu, Aug 6'],
-  ['demo-12h.png', '6:13', 'PM', 'Thu, Aug 6'],
+for (const [file, time, ampm, date, weekday] of [
+  ['demo-24h.png', '18:13', '', 'Aug 6', 'Thursday'],
+  ['demo-12h.png', '6:13', 'PM', 'Aug 6', 'Thursday'],
 ]) {
   const output = path.join(root, 'docs', file);
   const result = spawnSync(powershell, [
     '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(plugin, 'render.ps1'),
-    '-Time', time, '-AmPm', ampm, '-Date', date, '-BasePath', image, '-OutPath', output,
+    '-Time', time, '-AmPm', ampm, '-Date', date, '-Weekday', weekday, '-BasePath', image, '-OutPath', output,
   ]);
   if (result.error || result.status !== 0) throw new Error(result.stderr?.toString() || result.error);
   console.log('wrote', output);

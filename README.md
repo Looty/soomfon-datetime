@@ -5,8 +5,7 @@ A tiny StreamDock plugin that shows the current time and date on a key of a
 (or any device running Soomfon/HotSpot/Mirabox "Stream Controller" software —
 they're the same plugin ecosystem under the hood).
 
-The time is the star of the key, with the date as a small secondary line
-below it. Refresh is once per minute on the minute boundary — no busy
+The key shows three lines, matching the reference look: the **time** big at the top, the date (`Aug 6`) in the middle, and the full weekday name (`Thursday`) at the bottom. Refresh is once per minute on the minute boundary — no busy
 per-second loop in the process, the display just updates when the minute
 rolls over.
 
@@ -14,8 +13,8 @@ rolls over.
 | --- | --- |
 | ![24h demo](docs/demo-24h.png) | ![12h demo](docs/demo-12h.png) |
 
-- **24h (default)** — `18:13` big, `Thu, Aug 6` below
-- **12h** — `6:13 PM` big (AM/PM as a small badge beside the time), same date line
+- **24h (default)** — `18:13` / `Aug 6` / `Thursday`
+- **12h** — `6:13 PM` big (AM/PM as a small badge beside the time), same date and weekday lines
 - Format is chosen **per key** in the Property Inspector — put a 24h clock
   and a 12h clock on the same device, each with its own setting
 - Press the key to refresh right now (it otherwise waits for the minute)
@@ -30,7 +29,7 @@ Deck SDK. This one:
    bundled Node runtime via the `CodePathWin` + `Nodejs` manifest fields.
 2. Formats the current time/date in pure JS (`plugin/clock.js` — the only
    plugin logic, unit-tested in `scripts/test-format.js`).
-3. Renders the text onto the key's background image with a small PowerShell
+3. Renders the three lines onto the key's background image with a small PowerShell
    + `System.Drawing` script (`plugin/render.ps1`) — the device's native
    title overlay doesn't respect font size/position reliably on this
    controller type, so the plugin draws its own image and pushes the whole

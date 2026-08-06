@@ -14,7 +14,7 @@ const path = require('path');
 const fs = require('fs');
 const { spawnSync } = require('child_process');
 const { Plugins, Actions, log } = require('./utils/plugin');
-const { formatTime, formatDate, msUntilNextMinute } = require('./clock');
+const { formatTime, formatDate, formatWeekday, msUntilNextMinute } = require('./clock');
 
 const BASE_IMAGE = path.join(__dirname, '..', 'images', 'icon.png');
 const RENDER_SCRIPT = path.join(__dirname, 'render.ps1');
@@ -25,13 +25,13 @@ const POWERSHELL = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32'
 
 const DEFAULTS = { timeFormat: '24h' };
 
-function renderImage(time, ampm, date) {
+function renderImage(time, ampm, date, weekday) {
   // Delete any previous output first so a failed/silent render can never be
   // mistaken for a fresh one — readFileSync below will just throw instead.
   fs.rmSync(RENDER_OUT, { force: true });
   const result = spawnSync(POWERSHELL, [
     '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', RENDER_SCRIPT,
-    '-Time', time, '-AmPm', ampm, '-Date', date,
+    '-Time', time, '-AmPm', ampm, '-Date', date, '-Weekday', weekday,
     '-BasePath', BASE_IMAGE, '-OutPath', RENDER_OUT,
   ], { windowsHide: true, timeout: 10_000 }); // never let a wedged powershell.exe block the plugin forever
   if (result.error || result.status !== 0) {
@@ -55,9 +55,10 @@ function renderAll() {
   for (const format of formats) {
     const { text, ampm } = formatTime(now, format);
     const date = formatDate(now);
+    const weekday = formatWeekday(now);
     let dataUrl;
     try {
-      dataUrl = renderImage(text, ampm, date);
+      dataUrl = renderImage(text, ampm, date, weekday);
     } catch (err) {
       log('renderAll: ' + err.message);
       return; // leave whatever image is already showing rather than guess

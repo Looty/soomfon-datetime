@@ -1,7 +1,7 @@
 // Pure formatting helpers for the Date & Time key. Kept free of any plugin
 // I/O so they can be unit-tested without spawning anything (scripts/test-format.js).
 
-const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const WEEKDAYS_FULL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -18,9 +18,15 @@ function formatTime(date, timeFormat) {
   return { text: `${pad(h)}:${pad(date.getMinutes())}`, ampm: '' };
 }
 
-// Returns the small date line under the time, e.g. 'Thu, Aug 6'.
+// Returns the middle date line, e.g. 'Aug 6' (matches the reference look:
+// the full weekday name gets its own line below, so it's not repeated here).
 function formatDate(date) {
-  return `${WEEKDAYS[date.getDay()]}, ${MONTHS[date.getMonth()]} ${date.getDate()}`;
+  return `${MONTHS[date.getMonth()]} ${date.getDate()}`;
+}
+
+// Returns the bottom line: the full weekday name, e.g. 'Thursday'.
+function formatWeekday(date) {
+  return WEEKDAYS_FULL[date.getDay()];
 }
 
 // Milliseconds until the next minute boundary, plus a small buffer so a render
@@ -30,4 +36,4 @@ function msUntilNextMinute(now = new Date()) {
   return (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 120;
 }
 
-module.exports = { formatTime, formatDate, msUntilNextMinute };
+module.exports = { formatTime, formatDate, formatWeekday, msUntilNextMinute };

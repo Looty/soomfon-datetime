@@ -12,7 +12,7 @@
       "Controllers": ["Keypad", "Information"],
       "UserTitleEnabled": false,
       "SupportedInMultiActions": false,
-      "Tooltip": "Shows the current time (big) with the date below, refreshed every minute. Press the key to refresh now.",
+      "Tooltip": "Shows the current time (big), date, and weekday on a key, refreshed every minute. Press the key to refresh now.",
       "UUID": "com.soomfondatetime.clock",
       "PropertyInspectorPath": "propertyInspector/index.html"
     }

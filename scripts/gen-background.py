@@ -23,8 +23,8 @@ def lerp(a, b, t):
 
 
 def main():
-    top = (23, 28, 36)      # #171c24
-    bottom = (11, 14, 19)   # #0b0e13
+    top = (62, 72, 86)      # #3e4856 — lighter slate, like the reference key
+    bottom = (40, 49, 60)   # #28313c
     img = Image.new("RGB", (SIZE, SIZE))
     px = img.load()
     for y in range(SIZE):

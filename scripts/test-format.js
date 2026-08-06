@@ -1,7 +1,7 @@
 // Pure-logic tests for plugin/clock.js — no I/O, no device needed.
 // Run:  node scripts/test-format.js
 const assert = require('assert');
-const { formatTime, formatDate, msUntilNextMinute } = require('../com.soomfondatetime.sdPlugin/plugin/clock');
+const { formatTime, formatDate, formatWeekday, msUntilNextMinute } = require('../com.soomfondatetime.sdPlugin/plugin/clock');
 
 const d = (y, mo, da, h, mi, s = 0, ms = 0) => new Date(y, mo, da, h, mi, s, ms);
 
@@ -17,10 +17,14 @@ assert.deepStrictEqual(formatTime(d(2026, 7, 6, 12, 0), '12h'), { text: '12:00',
 assert.deepStrictEqual(formatTime(d(2026, 7, 6, 0, 0), '12h'), { text: '12:00', ampm: 'AM' }); // midnight
 assert.deepStrictEqual(formatTime(d(2026, 7, 6, 9, 5), '12h'), { text: '9:05', ampm: 'AM' });  // no leading zero
 
-// --- formatDate ---
-assert.strictEqual(formatDate(d(2026, 7, 6, 18, 13)), 'Thu, Aug 6'); // Aug 6 2026 is a Thursday (matches the screenshot)
-assert.strictEqual(formatDate(d(2026, 0, 1, 0, 0)), 'Thu, Jan 1');
-assert.strictEqual(formatDate(d(2026, 11, 31, 23, 59)), 'Thu, Dec 31');
+// --- formatDate (middle line) + formatWeekday (bottom line) ---
+assert.strictEqual(formatDate(d(2026, 7, 6, 18, 13)), 'Aug 6');
+assert.strictEqual(formatDate(d(2026, 0, 1, 0, 0)), 'Jan 1');
+assert.strictEqual(formatDate(d(2026, 11, 31, 23, 59)), 'Dec 31');
+assert.strictEqual(formatWeekday(d(2026, 7, 6, 18, 13)), 'Thursday'); // Aug 6 2026 is a Thursday (matches the reference pic)
+assert.strictEqual(formatWeekday(d(2026, 0, 1, 0, 0)), 'Thursday');
+assert.strictEqual(formatWeekday(d(2026, 11, 31, 23, 59)), 'Thursday');
+assert.strictEqual(formatWeekday(d(2026, 0, 4, 12, 0)), 'Sunday');
 
 // --- msUntilNextMinute ---
 assert.strictEqual(msUntilNextMinute(d(2026, 7, 6, 18, 13, 0, 0)), 60_120);
