@@ -14,7 +14,7 @@ rolls over.
 | ![24h demo](docs/demo-24h.png) | ![12h demo](docs/demo-12h.png) |
 
 - **24h (default)** — `18:13` / `Aug 6` / `Thursday`
-- **12h** — `6:13 PM` big (AM/PM as a small badge beside the time), same date and weekday lines
+- **12h** — `6:13 PM`: the time is just as big, with a small `PM` badge in the key's top-right corner (kept separate so it never crowds the time)
 - Format is chosen **per key** in the Property Inspector — put a 24h clock
   and a 12h clock on the same device, each with its own setting
 - Press the key to refresh right now (it otherwise waits for the minute)
