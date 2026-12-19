@@ -2,9 +2,10 @@
 // calls window.connectElgatoStreamDeckSocket(port, uuid, registerEvent, info, actionInfo).
 // Same signature/order as the sibling soomfon-* plugins' PIs.
 
-const DEFAULTS = { timeFormat: '24h' };
+const DEFAULTS = { timeFormat: '24h', language: 'en' };
 
 const $timeFormat = document.getElementById('timeFormat');
+const $language = document.getElementById('language');
 
 let ws = null;
 let context = null;
@@ -13,6 +14,7 @@ let settings = { ...DEFAULTS };
 function applySettings(newSettings) {
   settings = { ...DEFAULTS, ...newSettings };
   $timeFormat.value = settings.timeFormat;
+  $language.value = settings.language;
 }
 
 function save() {
@@ -22,6 +24,11 @@ function save() {
 
 $timeFormat.addEventListener('change', () => {
   settings.timeFormat = $timeFormat.value;
+  save();
+});
+
+$language.addEventListener('change', () => {
+  settings.language = $language.value;
   save();
 });
 

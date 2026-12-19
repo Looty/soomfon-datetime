@@ -1,7 +1,7 @@
 // Pure-logic tests for plugin/clock.js — no I/O, no device needed.
 // Run:  node scripts/test-format.js
 const assert = require('assert');
-const { formatTime, formatDate, formatWeekday, msUntilNextMinute } = require('../com.soomfondatetime.sdPlugin/plugin/clock');
+const { formatTime, formatDate, formatWeekday, isRtl, msUntilNextMinute } = require('../com.soomfondatetime.sdPlugin/plugin/clock');
 
 const d = (y, mo, da, h, mi, s = 0, ms = 0) => new Date(y, mo, da, h, mi, s, ms);
 
@@ -25,6 +25,14 @@ assert.strictEqual(formatWeekday(d(2026, 7, 6, 18, 13)), 'Thursday'); // Aug 6 2
 assert.strictEqual(formatWeekday(d(2026, 0, 1, 0, 0)), 'Thursday');
 assert.strictEqual(formatWeekday(d(2026, 11, 31, 23, 59)), 'Thursday');
 assert.strictEqual(formatWeekday(d(2026, 0, 4, 12, 0)), 'Sunday');
+
+// --- Hebrew; an unknown language falls back to English ---
+assert.strictEqual(formatDate(d(2026, 7, 6, 18, 13), 'he'), '6 באוגוסט');
+assert.strictEqual(formatWeekday(d(2026, 7, 6, 18, 13), 'he'), 'יום חמישי');
+assert.strictEqual(formatWeekday(d(2026, 0, 3, 12, 0), 'he'), 'יום שבת');
+assert.strictEqual(isRtl('he'), true);
+assert.strictEqual(isRtl('en'), false);
+assert.strictEqual(formatDate(d(2026, 7, 6, 18, 13), 'xx'), 'Aug 6');
 
 // --- msUntilNextMinute ---
 assert.strictEqual(msUntilNextMinute(d(2026, 7, 6, 18, 13, 0, 0)), 60_120);
