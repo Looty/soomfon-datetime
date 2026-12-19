@@ -66,6 +66,13 @@ function waitFor(predicate, ms = 15000) {
     const img12 = sent.find((m) => m.event === 'setImage' && m.context === 'ctx-12h').payload.image;
     assert.notStrictEqual(img12, img24, '12h render must differ from 24h render');
 
+    // 3b. a Hebrew key with the same time format gets its own image
+    client.send(JSON.stringify({ action: ACTION, event: 'willAppear', context: 'ctx-he', payload: { settings: { timeFormat: '12h', language: 'he' } } }));
+    await waitFor(() => sent.some((m) => m.event === 'setImage' && m.context === 'ctx-he'));
+    const imgHe = sent.find((m) => m.event === 'setImage' && m.context === 'ctx-he').payload.image;
+    assert.notStrictEqual(imgHe, img12, 'Hebrew render must differ from English render');
+    client.send(JSON.stringify({ action: ACTION, event: 'willDisappear', context: 'ctx-he' }));
+
     // 4. settings change on the 24h key -> it should be re-rendered as 12h too
     client.send(JSON.stringify({ action: ACTION, event: 'didReceiveSettings', context: 'ctx-24h', payload: { settings: { timeFormat: '12h' } } }));
     await waitFor(() => {

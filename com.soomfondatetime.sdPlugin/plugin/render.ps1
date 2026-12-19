@@ -4,7 +4,8 @@ param(
   [Parameter(Mandatory=$true)][string]$Date,
   [Parameter(Mandatory=$true)][string]$Weekday,
   [Parameter(Mandatory=$true)][string]$BasePath,
-  [Parameter(Mandatory=$true)][string]$OutPath
+  [Parameter(Mandatory=$true)][string]$OutPath,
+  [int]$Rtl = 0   # 1 = date and weekday are right-to-left text (Hebrew)
 )
 Add-Type -AssemblyName System.Drawing
 
@@ -71,6 +72,10 @@ if ($AmPm) {
   $g.DrawString($AmPm, $ampmFont, $ampmBrush, $ampmBand, $fmtRight)
   $ampmFont.Dispose(); $ampmBrush.Dispose()
 }
+
+# Date and weekday only (the time is already drawn): in RTL the day number
+# must sit to the right of the month.
+if ($Rtl -eq 1) { $fmt.FormatFlags = $fmt.FormatFlags -bor [System.Drawing.StringFormatFlags]::DirectionRightToLeft }
 
 # --- Line 2: date, e.g. "Aug 6" (clearly secondary to the time) ---
 $dateFont = Get-FitFont $g $Date 26 ($W * 0.92)

@@ -9,14 +9,16 @@ The key shows three lines, matching the reference look: the **time** big at the 
 per-second loop in the process, the display just updates when the minute
 rolls over.
 
-| 24-hour | 12-hour |
-| --- | --- |
-| ![24h demo](docs/demo-24h.png) | ![12h demo](docs/demo-12h.png) |
+| 24-hour | 12-hour | Hebrew |
+| --- | --- | --- |
+| ![24h demo](docs/demo-24h.png) | ![12h demo](docs/demo-12h.png) | ![Hebrew demo](docs/demo-hebrew.png) |
 
 - **24h (default)** — `18:13` / `Aug 6` / `Thursday`
 - **12h** — `6:13 PM`: the time is just as big, with a small `PM` badge in the key's top-right corner (kept separate so it never crowds the time)
-- Format is chosen **per key** in the Property Inspector — put a 24h clock
-  and a 12h clock on the same device, each with its own setting
+- **Language** — English (default) or Hebrew, for the date and weekday
+  (Hebrew is drawn right to left)
+- Format and language are chosen **per key** in the Property Inspector — put a
+  24h clock and a 12h clock on the same device, each with its own settings
 - Press the key to refresh right now (it otherwise waits for the minute)
 
 ## How it works
@@ -62,7 +64,8 @@ Everything is per-action-instance (`context`), so each key carries its own
 ### 2. Configure it
 
 Open the key's settings panel (Property Inspector) and pick the **Time
-format**: 24-hour (`18:13`) or 12-hour (`6:13 PM`).
+format**: 24-hour (`18:13`) or 12-hour (`6:13 PM`), and the **Language**:
+English or Hebrew.
 
 ## Requirements
 
