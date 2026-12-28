@@ -68,14 +68,22 @@ pub fn data_url(t: &LocalTime, look: Look, icon: &Path) -> Result<String> {
     }
 
     let rtl = look.language.is_rtl();
+    // The last number is how far a Latin line sits below the old layout: the date's "p" and "g"
+    // reach 8 px into where the weekday's capitals were.
     let lines = [
-        (look.language.date(t), 26, 235, 0.50, 0.92),
-        (look.language.weekday(t).to_string(), 22, 215, 0.66, 0.95),
+        (look.language.date(t), 26, 235, 0.50, 0.92, 0.0),
+        (look.language.weekday(t).to_string(), 22, 215, 0.66, 0.95, 8.0),
     ];
-    for (text, start, grey, top, budget) in lines {
+    for (text, start, grey, top, budget, drop) in lines {
         let mut style = TextStyle { color: Color::rgb(grey, grey, grey), rtl, ..TextStyle::default() };
         fit(&mut canvas, &text, &mut style, start, 14, w * budget);
-        line(&mut canvas, &text, Rect::new(0.0, h * top, w, h * 0.16), 0.04, &style);
+        let band = Rect::new(0.0, h * top, w, h * 0.16);
+        if rtl {
+            line(&mut canvas, &text, band, 0.04, &style);
+        } else {
+            // Not clipped to the band, which would cut the descenders off.
+            canvas.text(&text, Rect { y: band.y + drop - style.size * 0.04, ..band }, &style);
+        }
     }
     canvas.data_url()
 }

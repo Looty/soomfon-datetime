@@ -62,6 +62,29 @@ fn hebrew_and_fallback() {
     assert_eq!(Language::from_setting(None), Language::En);
 }
 
+/// Lowest row of the key with text on it.
+fn lowest_ink(t: &LocalTime, language: Language) -> usize {
+    use base64::Engine;
+    use deck_plugin_sdk::render::{Bitmap, Canvas, Rect};
+    let look = Look { twelve_hour: false, language };
+    // No icon: a plain black background.
+    let url = soomfon_datetime::draw::data_url(t, look, std::path::Path::new("none")).unwrap();
+    let png = base64::engine::general_purpose::STANDARD.decode(url.split_once(',').unwrap().1).unwrap();
+    let mut canvas = Canvas::new(144, 144).unwrap();
+    canvas.image(&Bitmap::decode(&png).unwrap(), Rect::new(0.0, 0.0, 144.0, 144.0), 1.0);
+    let px = canvas.rgba().unwrap();
+    (0..144).rev().find(|y| (0..144).any(|x| px.data[(y * 144 + x) * 4] > 48)).unwrap()
+}
+
+#[test]
+fn english_descenders_are_whole_and_hebrew_stays_put() {
+    // "Sep", "Tuesday": p and y hang below the line.
+    let t = at(2026, 9, 29, 20, 8);
+    let low = lowest_ink(&t, Language::En);
+    assert!((130..=134).contains(&low), "tail of the y is cut off: ink ends at row {low}");
+    assert!(lowest_ink(&t, Language::He) < 118);
+}
+
 #[test]
 fn next_minute() {
     let ms = |second, millis| LocalTime { second, millis, ..at(2026, 8, 6, 18, 13) }.until_next_minute();
