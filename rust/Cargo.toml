@@ -1,0 +1,24 @@
+[package]
+name = "soomfon-datetime"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace]
+
+[dependencies]
+anyhow = "1"
+deck-plugin-sdk = { path = "../../soomfon-rust/crates/deck-plugin-sdk", features = ["render"] }
+windows = { version = "0.101", features = ["Win32_System_SystemInformation"] }
+
+[dev-dependencies]
+base64 = "0.23"
+tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
