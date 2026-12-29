@@ -110,6 +110,8 @@ pub fn run(host: Host, events: Receiver<ToPlugin>) {
             for (context, image) in state.draw(&now, |t, look| draw::data_url(t, look, &icon)) {
                 host.set_image(&context, &image);
             }
+            // About half the process's memory, for a few ms on the next minute's redraw.
+            deck_plugin_sdk::render::release();
         }
     }
 }
